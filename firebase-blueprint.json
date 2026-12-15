@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authorized platform user with RBAC role and optional course/group assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "commission", "curator", "observer", "pending"] },
+        "assignedCourse": { "type": "string", "maxLength": 30 },
+        "assignedGroup": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "disabled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Pre-authorized staff email role assignments created by Super Administrator.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "commission", "curator", "observer"] },
+        "assignedCourse": { "type": "string", "maxLength": 30 },
+        "assignedGroup": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdBy", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Academic lyceum student record with 100-point scoring breakdown and eligibility gates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "firstName": { "type": "string", "maxLength": 80 },
+        "middleName": { "type": "string", "maxLength": 80 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "course": { "type": "string", "maxLength": 20 },
+        "group": { "type": "string", "maxLength": 40 },
+        "curatorName": { "type": "string", "maxLength": 120 },
+        "avgGradePercent": { "type": "number" },
+        "disciplineStatus": { "type": "string", "enum": ["namunali", "yaxshi", "ogohlantirish", "intizomiy_jazo"] },
+        "hasDisciplinaryPenalty": { "type": "boolean" },
+        "curatorRecommendation": { "type": "string", "enum": ["ijobiy", "kutilmoqda", "salbiy"] },
+        "curatorRecommendationText": { "type": "string", "maxLength": 1500 },
+        "psychologistConclusion": { "type": "string", "maxLength": 1500 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "quarter": { "type": "string", "maxLength": 40 },
+        "scores": { "type": "object" },
+        "eligibility": { "type": "object" },
+        "fundStatus": { "type": "string", "enum": ["OLTIN_FOND", "ZAXIRA", "KIRITILMAYDI"] },
+        "approvedCertCount": { "type": "number" },
+        "pendingCertCount": { "type": "number" },
+        "warningCount": { "type": "number" },
+        "monitoringStatus": { "type": "string", "enum": ["faol", "ogohlantirish", "chiqarishga_tavsiya", "chiqarilgan"] },
+        "archived": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "studentCode", "lastName", "firstName", "middleName", "birthDate",
+        "course", "group", "curatorName", "avgGradePercent", "disciplineStatus",
+        "hasDisciplinaryPenalty", "curatorRecommendation", "quarter", "scores",
+        "eligibility", "fundStatus", "approvedCertCount", "pendingCertCount",
+        "warningCount", "monitoringStatus", "archived", "isDemo", "createdBy",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Student achievement document or certificate evaluated by the selection commission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 200 },
+        "studentCourse": { "type": "string", "maxLength": 20 },
+        "studentGroup": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["olympiad", "subject_cert", "it_cert", "sport", "creative"] },
+        "subType": { "type": "string", "maxLength": 100 },
+        "levelOrGrade": { "type": "string", "maxLength": 100 },
+        "issuer": { "type": "string", "maxLength": 160 },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "dedupeKey": { "type": "string", "maxLength": 250 },
+        "calculatedPoints": { "type": "number" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "maxLength": 40 },
+        "fileId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileMimeType": { "type": "string", "maxLength": 100 },
+        "fileSize": { "type": "number" },
+        "quarter": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploadedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "studentId", "studentName", "studentCourse", "studentGroup", "title",
+        "category", "subType", "levelOrGrade", "issuer", "issueDate", "dedupeKey",
+        "calculatedPoints", "approvalStatus", "quarter", "isDemo",
+        "uploadedBy", "uploadedByName", "createdAt", "updatedAt"
+      ]
+    },
+    "CertificateFile": {
+      "title": "CertificateFile",
+      "description": "Confidential uploaded PDF/JPG/PNG payload associated with a certificate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "dataUrl": { "type": "string", "maxLength": 900000 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "fileName", "mimeType", "dataUrl", "uploadedBy", "createdAt"]
+    },
+    "QuarterSnapshot": {
+      "title": "QuarterSnapshot",
+      "description": "Immutable quarterly historical record for monitoring and trend tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quarter": { "type": "string", "maxLength": 40 },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 200 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "course": { "type": "string", "maxLength": 20 },
+        "group": { "type": "string", "maxLength": 40 },
+        "avgGradePercent": { "type": "number" },
+        "scores": { "type": "object" },
+        "fundStatus": { "type": "string", "enum": ["OLTIN_FOND", "ZAXIRA", "KIRITILMAYDI"] },
+        "monitoringDecision": { "type": "string", "enum": ["saqlandi", "ogohlantirish", "chiqarishga_tavsiya", "chiqarildi", "zaxiradan_qabul"] },
+        "warningStreak": { "type": "number" },
+        "hasDisciplinaryPenalty": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 500 },
+        "recordedBy": { "type": "string", "maxLength": 120 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "quarter", "studentId", "studentName", "studentCode", "course", "group",
+        "avgGradePercent", "scores", "fundStatus", "monitoringDecision", "warningStreak",
+        "hasDisciplinaryPenalty", "recordedBy", "recordedByUid", "isDemo", "createdAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit trail for approvals, edits, score overrides, and exclusions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["student", "certificate", "user", "quarter", "criteria"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "targetType", "targetId", "targetName", "details", "actorUid", "actorName", "actorRole", "createdAt"]
+    },
+    "CriteriaConfig": {
+      "title": "CriteriaConfig",
+      "description": "Official 100-point rubric configuration and active academic quarter.",
+      "type": "object",
+      "properties": {
+        "academicMax": { "type": "number" },
+        "olympiadMax": { "type": "number" },
+        "subjectCertMax": { "type": "number" },
+        "itCertMax": { "type": "number" },
+        "sportMax": { "type": "number" },
+        "creativeMax": { "type": "number" },
+        "oltinFondMin": { "type": "number" },
+        "zaxiraMin": { "type": "number" },
+        "minGradePercent": { "type": "number" },
+        "activeQuarter": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "academicMax", "olympiadMax", "subjectCertMax", "itCertMax",
+        "sportMax", "creativeMax", "oltinFondMin", "zaxiraMin",
+        "minGradePercent", "activeQuarter", "updatedBy", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Platform user accounts and RBAC roles."
+    },
+    "/staffInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Pre-assigned staff role invitations keyed by sanitized email."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Academic lyceum students and computed 100-point scores."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Uploaded student achievement certificates and commission review statuses."
+    },
+    "/certificateFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/CertificateFile" },
+      "description": "Confidential uploaded PDF/image payloads protected from public or observer access."
+    },
+    "/quarterSnapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/QuarterSnapshot" },
+      "description": "Immutable quarterly monitoring history records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable action audit trail."
+    },
+    "/criteriaConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CriteriaConfig" },
+      "description": "Official scoring thresholds and active quarter settings."
+    }
+  }
+}

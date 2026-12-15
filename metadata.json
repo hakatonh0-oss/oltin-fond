@@ -1,0 +1,6 @@
+{
+  "name": "OLTIN FOND — Andijon akademik litseyi",
+  "description": "Andijon akademik litseyi o‘quvchilarini 100 ballik tizim asosida baholash, Oltin fondga saralash va yutuqlar reytingini boshqarish platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
